@@ -1,3 +1,11 @@
 <resources>
-    <string name="app_name">Coockly</string>
+    <string name="app_name">Cookly</string>
+
+    <!-- Errors -->
+    <string name="error_http">El servidor respondió con un error. Probá de nuevo más tarde.</string>
+    <string name="error_timeout">El servidor tardó demasiado en responder.</string>
+    <string name="error_no_connection">Sin conexión a internet.</string>
+    <string name="error_bad_data">Llegaron datos con un formato inesperado.</string>
+    <string name="error_not_found">No se encontró la receta.</string>
+    <string name="error_unknown">Ocurrió un error inesperado.</string>
 </resources>
