@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One cell of the grid: photo on top, name below -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    style="?attr/materialCardViewElevatedStyle">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/imageMeal"
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:contentDescription="@string/meal_image_description"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/ic_meal_placeholder" />
+
+        <TextView
+            android:id="@+id/textName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:minLines="2"
+            android:padding="12dp"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            tools:text="Teriyaki Chicken Casserole" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette (dark): same names as values/colors.xml, Android picks this file in dark mode -->
+    <color name="brand_primary">#FFFFB596</color>
+    <color name="brand_on_primary">#FF5A1C00</color>
+    <color name="brand_primary_container">#FF7D2D0A</color>
+    <color name="brand_on_primary_container">#FFFFDBCC</color>
+    <color name="brand_secondary_container">#FF5B3F33</color>
+    <color name="brand_on_secondary_container">#FFFBE3D7</color>
+</resources>

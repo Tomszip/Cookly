@@ -1,6 +1,12 @@
 <resources>
     <string name="app_name">Cookly</string>
 
+    <!-- Main list -->
+    <string name="list_title">¿Qué cocinamos hoy?</string>
+    <string name="list_no_meals">No hay recetas para mostrar.</string>
+    <string name="meal_image_description">Foto del plato</string>
+    <string name="retry">Reintentar</string>
+
     <!-- Errors -->
     <string name="error_http">El servidor respondió con un error. Probá de nuevo más tarde.</string>
     <string name="error_timeout">El servidor tardó demasiado en responder.</string>

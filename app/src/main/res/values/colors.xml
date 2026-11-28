@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand palette (light). values-night/colors.xml redefines the same names for dark mode -->
+    <color name="brand_primary">#FFB3471A</color>
+    <color name="brand_on_primary">#FFFFFFFF</color>
+    <color name="brand_primary_container">#FFFFDBCC</color>
+    <color name="brand_on_primary_container">#FF3A0B00</color>
+    <color name="brand_secondary_container">#FFFBE3D7</color>
+    <color name="brand_on_secondary_container">#FF3A1A0C</color>
 </resources>

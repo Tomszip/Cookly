@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Columns of the meal grid in portrait. values-land/integers.xml overrides it in landscape -->
+    <integer name="meal_grid_columns">2</integer>
+</resources>
