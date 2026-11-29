@@ -14,7 +14,17 @@
     <string name="search_by_ingredient">Ingrediente</string>
     <string name="search_no_results">No encontramos recetas con esa búsqueda.</string>
 
+    <!-- Detail -->
+    <string name="detail_title">Receta</string>
+    <string name="back">Volver</string>
+    <string name="detail_category">Categoría: %1$s</string>
+    <string name="detail_area">Origen: %1$s</string>
+    <string name="detail_ingredients">Ingredientes (%1$d)</string>
+    <string name="detail_steps">Preparación</string>
+    <string name="detail_watch_video">Ver video en YouTube</string>
+
     <!-- Errors -->
+    <string name="error_no_app">No hay ninguna app para abrir el video.</string>
     <string name="error_http">El servidor respondió con un error. Probá de nuevo más tarde.</string>
     <string name="error_timeout">El servidor tardó demasiado en responder.</string>
     <string name="error_no_connection">Sin conexión a internet.</string>

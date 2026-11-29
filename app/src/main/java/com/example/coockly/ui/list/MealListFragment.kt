@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -13,6 +12,7 @@ import com.example.coockly.R
 import com.example.coockly.data.model.Category
 import com.example.coockly.data.model.MealSummary
 import com.example.coockly.databinding.FragmentMealListBinding
+import com.example.coockly.ui.detail.DetailActivity
 import com.example.coockly.util.UiState
 import com.example.coockly.util.ViewModelFactory
 import com.google.android.material.chip.Chip
@@ -131,9 +131,9 @@ class MealListFragment : Fragment() {
         }
     }
 
-    // TEMP (step 3): replaced by opening the Compose detail screen in step 5
+    /** Only the id travels to the detail: it downloads the complete recipe itself. */
     private fun openDetail(meal: MealSummary) {
-        Toast.makeText(requireContext(), meal.name, Toast.LENGTH_SHORT).show()
+        startActivity(DetailActivity.newIntent(requireContext(), meal.id))
     }
 
     override fun onDestroyView() {
