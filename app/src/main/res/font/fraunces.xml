@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fraunces (Google Fonts, OFL license): soft serif for titles, like a cookbook.
+     Only the 600 weight is included: it's the only one the app uses.
+     android: attributes for API 26+, app: attributes for API 24-25 (AndroidX compat): declaring both
+     is the documented pattern, so the "unused on API 24" Lint warning is ignored on purpose. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedAttribute">
+    <font
+        android:font="@font/fraunces_semibold"
+        android:fontStyle="normal"
+        android:fontWeight="600"
+        app:font="@font/fraunces_semibold"
+        app:fontStyle="normal"
+        app:fontWeight="600" />
+</font-family>

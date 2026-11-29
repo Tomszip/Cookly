@@ -33,7 +33,8 @@ Consume la API pública de **[TheMealDB](https://www.themealdb.com/api.php)** y 
 - **Detalle offline:** si no hay internet y la receta está guardada, se muestra la copia local con un aviso.
 - **Manejo de errores:** sin conexión, tiempo de espera agotado, errores HTTP, JSON inválido, receta inexistente, errores de base de datos y apps externas inexistentes. Las búsquedas sin resultados se distinguen de los errores (sin botón "Reintentar").
 - **Soporta la rotación** sin perder datos ni repetir peticiones (grilla de 2 columnas en vertical y 4 en horizontal).
-- **Modo claro / oscuro** automático, con una paleta propia compartida entre las pantallas XML y Compose.
+- **Identidad propia:** logo e ícono adaptativo, pantalla de apertura (splash del sistema + bienvenida animada en Compose), paleta "océano y lima" y tipografías **Fraunces** (títulos) y **DM Sans** (texto), compartidas entre las pantallas XML y Compose.
+- **Modo claro / oscuro** automático.
 
 ---
 
@@ -46,7 +47,7 @@ Consume la API pública de **[TheMealDB](https://www.themealdb.com/api.php)** y 
 | 3 | **RecyclerView** con Adapter y ViewHolder en XML | `ui/list/MealAdapter.kt` (`ListAdapter` + `DiffUtil`), reutilizado en la lista principal y en la libreta |
 | 4 | Persistencia con **SQLite** | `data/local/CooklyDbHelper.kt` y `NotebookDao.kt` |
 | 5 | Al menos un **Fragment** | `MealListFragment` y `NotebookFragment`, dentro de `MainActivity` con navegación inferior |
-| 6 | **Jetpack Compose** | Pantalla de detalle: `ui/detail/DetailScreen.kt` y `DetailComponents.kt` |
+| 6 | **Jetpack Compose** | Pantalla de detalle (`ui/detail/DetailScreen.kt`, `DetailComponents.kt`) y bienvenida animada (`ui/welcome/WelcomeScreen.kt`) |
 | 7 | **Picasso** | Miniaturas de la grilla (`MealAdapter`) y foto del detalle (`MealImage`, mediante `AndroidView`) |
 
 ---
@@ -73,11 +74,12 @@ com.example.coockly
 │   ├── local/        CooklyDbHelper, NotebookDao
 │   └── repository/   MealRepository, NotebookRepository
 ├── ui/
-│   ├── main/         MainActivity (pestañas + navegación inferior)
+│   ├── welcome/      WelcomeActivity, WelcomeScreen (apertura de la app)
+│   ├── main/         MainActivity (encabezado, pestañas y navegación inferior)
 │   ├── list/         MealListFragment, MealListViewModel, MealAdapter, SearchType
 │   ├── detail/       DetailActivity, DetailViewModel, DetailScreen, DetailComponents
 │   ├── notebook/     NotebookFragment, NotebookViewModel
-│   └── theme/        CooklyTheme (tema de Compose)
+│   └── theme/        CooklyTheme, Type (colores y fuentes de Compose)
 └── util/             UiState, SafeCall, ErrorMapper, ViewModelFactory
 ```
 
@@ -107,6 +109,8 @@ com.example.coockly
 - **El detalle recibe solo el id:** `filter.php` no trae ingredientes ni instrucciones, así que el detalle pide la receta completa con `lookup.php`.
 - **SQLite:** una sola tabla `saved_meals`; ingredientes y pasos se guardan como texto JSON (Gson), porque siempre se lee la receta completa. Consultas parametrizadas (`?`) para evitar inyección SQL.
 - **Pestañas con `show` / `hide`:** al cambiar de pestaña se conserva la búsqueda, la categoría y el scroll, sin volver a llamar a la API.
+- **Apertura sin saltos:** el splash del sistema (`core-splashscreen`) solo admite un ícono centrado; la bienvenida en Compose arranca con el mismo fondo y el logo en el mismo tamaño y lugar, y recién ahí anima el nombre, así se ve como una sola transición.
+- **Una sola paleta y tipografía:** `colors.xml` y `type.xml` definen colores y fuentes para las pantallas XML; el tema de Compose lee esos mismos colores y usa las mismas fuentes (incluidas en `res/font`, funcionan sin internet).
 
 ---
 
@@ -126,7 +130,9 @@ Base: `https://www.themealdb.com/api/json/v1/1/`
 
 ## Tecnologías
 
-Kotlin · MVVM · ViewModel + LiveData · Coroutines · Retrofit 3 + Gson · Picasso · RecyclerView + ViewBinding · Fragments · Jetpack Compose (Material 3) · SQLite (`SQLiteOpenHelper`)
+Kotlin · MVVM · ViewModel + LiveData · Coroutines · Retrofit 3 + Gson · Picasso · RecyclerView + ViewBinding · Fragments · Jetpack Compose (Material 3) · SQLite (`SQLiteOpenHelper`) · Core SplashScreen
+
+Fuentes: [Fraunces](https://fonts.google.com/specimen/Fraunces) y [DM Sans](https://fonts.google.com/specimen/DM+Sans) (Google Fonts, licencia OFL).
 
 ---
 

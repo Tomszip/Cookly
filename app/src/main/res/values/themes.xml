@@ -26,7 +26,33 @@
         <item name="colorSurfaceContainer">@color/brand_surface_container</item>
         <item name="colorSurfaceContainerHigh">@color/brand_surface_container_high</item>
         <item name="colorSurfaceContainerHighest">@color/brand_surface_container_highest</item>
+
+        <!-- Fonts: the 15 Material text styles (type.xml). Every text of the app uses one of them.
+             No theme-wide android:fontFamily: it would win over textAppearance and erase Fraunces. -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Cookly.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Cookly.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Cookly.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Cookly.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Cookly.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Cookly.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Cookly.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Cookly.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Cookly.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Cookly.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Cookly.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Cookly.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Cookly.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Cookly.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Cookly.LabelSmall</item>
     </style>
 
     <style name="Theme.Coockly" parent="Base.Theme.Coockly" />
+
+    <!-- System splash screen, shown while the app starts (only used by WelcomeActivity).
+         Background + centered logo; then postSplashScreenTheme switches to the normal theme. -->
+    <style name="Theme.Coockly.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.Coockly</item>
+    </style>
 </resources>

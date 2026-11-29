@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Main screen: title, search box, category chips and the meal grid (with loading and error states) -->
+<!-- Main screen: search box, category chips and the meal grid (with loading and error states).
+     The app header (logo + name) lives in activity_main.xml, shared with the notebook tab. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,15 +8,6 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".ui.list.MealListFragment">
-
-    <TextView
-        android:id="@+id/textTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="16dp"
-        android:text="@string/list_title"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
     <!-- Search box inside a rounded outlined card -->
     <com.google.android.material.card.MaterialCardView

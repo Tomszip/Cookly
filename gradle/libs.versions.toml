@@ -15,6 +15,7 @@ fragmentKtx = "1.9.1"
 recyclerview = "1.4.0"
 picasso = "2.8"
 composeBom = "2025.09.00"
+splashscreen = "1.0.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -35,6 +36,8 @@ androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "l
 # XML views
 androidx-fragment-ktx = { group = "androidx.fragment", name = "fragment-ktx", version.ref = "fragmentKtx" }
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
+# Opening screen: Android 12 splash screen API, also on older versions
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
 # Images
 picasso = { group = "com.squareup.picasso", name = "picasso", version.ref = "picasso" }
 # Jetpack Compose (the BOM keeps every compose library on a compatible version)

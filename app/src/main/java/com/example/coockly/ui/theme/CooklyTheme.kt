@@ -10,7 +10,7 @@ import androidx.compose.ui.res.colorResource
 import com.example.coockly.R
 
 /**
- * Material 3 theme for the Compose screens.
+ * Material 3 theme for the Compose screens: colors and fonts.
  * It reads the same colors.xml as the XML screens, so the whole app has one palette.
  * colorResource() already picks values-night/colors.xml in dark mode.
  */
@@ -18,6 +18,7 @@ import com.example.coockly.R
 fun CooklyTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = brandColorScheme(isSystemInDarkTheme()),
+        typography = CooklyTypography, // Type.kt
         content = content
     )
 }

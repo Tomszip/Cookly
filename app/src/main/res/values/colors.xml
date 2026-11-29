@@ -27,4 +27,13 @@
     <color name="brand_surface_container">#FFE9EFEF</color>
     <color name="brand_surface_container_high">#FFE3E9E9</color>
     <color name="brand_surface_container_highest">#FFDEE3E4</color>
+
+    <!-- Fixed colors (no dark version): the app icon and the opening screens keep the same look
+         in light and dark mode, because the logo's dark outline needs a light background -->
+    <color name="ic_launcher_background">#FFC8EAF0</color>
+    <color name="splash_background">#FFF5F8F7</color>
+    <color name="splash_title">#FF0E5E6F</color>
+    <color name="splash_subtitle">#FF3F484A</color>
+    <color name="splash_shape_aqua">#FFC8EAF0</color>
+    <color name="splash_shape_lime">#FFE6F4B0</color>
 </resources>

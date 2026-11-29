@@ -14,16 +14,22 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Coockly">
+        <!-- Entry point: system splash (Starting theme) + full-screen welcome, then MainActivity -->
         <activity
-            android:name=".ui.main.MainActivity"
+            android:name=".ui.welcome.WelcomeActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.Coockly.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Main screen with the two tabs. Opened only by WelcomeActivity -->
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <!-- Detail screen (Compose). exported=false: only this app can open it -->
         <activity
             android:name=".ui.detail.DetailActivity"

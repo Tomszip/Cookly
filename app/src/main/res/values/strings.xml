@@ -1,8 +1,11 @@
 <resources>
     <string name="app_name">Cookly</string>
 
+    <!-- Welcome -->
+    <string name="welcome_tagline">Tu libreta de recetas</string>
+    <string name="welcome_powered_by">Recetas de TheMealDB</string>
+
     <!-- Main list -->
-    <string name="list_title">¿Qué cocinamos hoy?</string>
     <string name="list_no_meals">No hay recetas para mostrar.</string>
     <string name="meal_image_description">Foto del plato</string>
     <string name="retry">Reintentar</string>

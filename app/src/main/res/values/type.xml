@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Typography of the XML screens. Material 3 has 15 text styles (display, headline, title, body,
+     label × large / medium / small) and every component uses one of them (buttons and chips use
+     labelLarge, the bottom navigation labelMedium...). Each one keeps Material's sizes and only
+     changes the font: Fraunces for big titles, DM Sans for the rest. Applied in themes.xml. -->
+<resources>
+    <!-- Big titles: Fraunces -->
+    <style name="TextAppearance.Cookly.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/fraunces</item>
+        <item name="android:fontFamily">@font/fraunces</item>
+    </style>
+    <style name="TextAppearance.Cookly.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/fraunces</item>
+        <item name="android:fontFamily">@font/fraunces</item>
+    </style>
+    <style name="TextAppearance.Cookly.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/fraunces</item>
+        <item name="android:fontFamily">@font/fraunces</item>
+    </style>
+    <style name="TextAppearance.Cookly.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/fraunces</item>
+        <item name="android:fontFamily">@font/fraunces</item>
+    </style>
+    <style name="TextAppearance.Cookly.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/fraunces</item>
+        <item name="android:fontFamily">@font/fraunces</item>
+    </style>
+    <style name="TextAppearance.Cookly.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/fraunces</item>
+        <item name="android:fontFamily">@font/fraunces</item>
+    </style>
+    <style name="TextAppearance.Cookly.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/fraunces</item>
+        <item name="android:fontFamily">@font/fraunces</item>
+    </style>
+
+    <!-- Everything else: DM Sans (Material's medium styles pick the 500 weight) -->
+    <style name="TextAppearance.Cookly.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+    </style>
+    <style name="TextAppearance.Cookly.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+    </style>
+    <style name="TextAppearance.Cookly.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+    </style>
+    <style name="TextAppearance.Cookly.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+    </style>
+    <style name="TextAppearance.Cookly.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+    </style>
+    <style name="TextAppearance.Cookly.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+    </style>
+    <style name="TextAppearance.Cookly.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+    </style>
+    <style name="TextAppearance.Cookly.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+    </style>
+
+    <!-- The "Cookly" name next to the logo in the main header -->
+    <style name="TextAppearance.Cookly.AppName" parent="TextAppearance.Cookly.HeadlineMedium">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+</resources>
