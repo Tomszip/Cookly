@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Main screen: title, category chips and the meal grid (with loading and error states) -->
+<!-- Main screen: title, search box, category chips and the meal grid (with loading and error states) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -17,8 +17,56 @@
         android:text="@string/list_title"
         android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
-    <!-- Lets the chips scroll sideways: there are 14 categories -->
+    <!-- Search box inside a rounded outlined card -->
+    <com.google.android.material.card.MaterialCardView
+        style="?attr/materialCardViewOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        app:cardCornerRadius="28dp">
+
+        <!-- iconifiedByDefault=false: always open, not just a magnifier icon.
+             flagNoExtractUi: in landscape the keyboard doesn't cover the whole screen -->
+
+        <androidx.appcompat.widget.SearchView
+            android:id="@+id/searchView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionSearch|flagNoExtractUi"
+            app:iconifiedByDefault="false"
+            app:queryHint="@string/search_hint_name" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Search by name or by ingredient: exactly one button is always checked -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggleSearchType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        app:checkedButton="@id/buttonByName"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <Button
+            android:id="@+id/buttonByName"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/search_by_name" />
+
+        <Button
+            android:id="@+id/buttonByIngredient"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/search_by_ingredient" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <!-- Lets the chips scroll sideways: there are 14 categories. Hidden while searching -->
     <HorizontalScrollView
+        android:id="@+id/scrollCategories"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:scrollbars="none">
@@ -34,7 +82,8 @@
             app:singleSelection="true" />
     </HorizontalScrollView>
 
-    <!-- Only one of the three children is visible at a time, depending on the UiState -->
+    <!-- Only one of the three children is visible at a time, depending on the UiState:
+         grid (Success), progress (Loading) or message (Empty / Error) -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -58,8 +107,9 @@
             android:layout_gravity="center"
             android:visibility="gone" />
 
+        <!-- Message for Empty (no results) and Error states; the button is only for errors -->
         <LinearLayout
-            android:id="@+id/layoutError"
+            android:id="@+id/layoutMessage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -69,7 +119,7 @@
             android:visibility="gone">
 
             <TextView
-                android:id="@+id/textError"
+                android:id="@+id/textMessage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"

@@ -7,6 +7,13 @@
     <string name="meal_image_description">Foto del plato</string>
     <string name="retry">Reintentar</string>
 
+    <!-- Search (the API is in English, so the examples are too) -->
+    <string name="search_hint_name">Buscar plato (ej: pasta)</string>
+    <string name="search_hint_ingredient">Buscar ingrediente (ej: chicken)</string>
+    <string name="search_by_name">Nombre</string>
+    <string name="search_by_ingredient">Ingrediente</string>
+    <string name="search_no_results">No encontramos recetas con esa búsqueda.</string>
+
     <!-- Errors -->
     <string name="error_http">El servidor respondió con un error. Probá de nuevo más tarde.</string>
     <string name="error_timeout">El servidor tardó demasiado en responder.</string>

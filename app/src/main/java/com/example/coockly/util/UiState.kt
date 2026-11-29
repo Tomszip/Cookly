@@ -15,6 +15,9 @@ sealed class UiState<out T> {
     /** Request finished OK: the View shows the data. */
     data class Success<out T>(val data: T) : UiState<T>()
 
-    /** Request failed: the View shows this message (a string resource id). */
+    /** Request worked but found nothing: the View shows the message, without a retry button. */
+    data class Empty(@param:StringRes val messageRes: Int) : UiState<Nothing>()
+
+    /** Request failed: the View shows this message (a string resource id) and a retry button. */
     data class Error(@param:StringRes val messageRes: Int) : UiState<Nothing>()
 }

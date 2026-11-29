@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.widget.SearchView
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -17,7 +18,8 @@ import com.example.coockly.util.ViewModelFactory
 import com.google.android.material.chip.Chip
 
 /**
- * Main screen (View in MVVM): only draws what the ViewModel says and forwards user taps.
+ * Main screen (View in MVVM): only draws what the ViewModel says and forwards user actions
+ * (chip taps, search text, search type).
  * All the decisions live in MealListViewModel.
  */
 class MealListFragment : Fragment() {
@@ -40,8 +42,46 @@ class MealListFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.recyclerMeals.adapter = adapter
         binding.buttonRetry.setOnClickListener { viewModel.retry() }
+        setupSearchTypeToggle()
+        setupSearchView()
         setupCategoryChips()
         observeViewModel()
+    }
+
+    /** Restores the saved type first (e.g. after rotation), then listens for changes. */
+    private fun setupSearchTypeToggle() {
+        val savedButton =
+            if (viewModel.searchType == SearchType.INGREDIENT) R.id.buttonByIngredient else R.id.buttonByName
+        binding.toggleSearchType.check(savedButton)
+        updateSearchHint(viewModel.searchType)
+
+        binding.toggleSearchType.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener // also fires for the button that got unchecked
+            val type = if (checkedId == R.id.buttonByIngredient) SearchType.INGREDIENT else SearchType.NAME
+            updateSearchHint(type)
+            viewModel.onSearchTypeChanged(type)
+        }
+    }
+
+    /** Restores the saved text first, then sends every change to the ViewModel (real-time search). */
+    private fun setupSearchView() {
+        binding.searchView.setQuery(viewModel.currentQuery, false) // false = don't submit
+        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextChange(newText: String?): Boolean {
+                viewModel.onQueryChanged(newText.orEmpty())
+                return true
+            }
+
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                binding.searchView.clearFocus() // the "search" key only hides the keyboard
+                return true
+            }
+        })
+    }
+
+    private fun updateSearchHint(type: SearchType) {
+        val hint = if (type == SearchType.INGREDIENT) R.string.search_hint_ingredient else R.string.search_hint_name
+        binding.searchView.queryHint = getString(hint)
     }
 
     /** Forwards the chip the user checks to the ViewModel. */
@@ -56,6 +96,9 @@ class MealListFragment : Fragment() {
     private fun observeViewModel() {
         viewModel.categories.observe(viewLifecycleOwner) { categories -> showCategories(categories) }
         viewModel.uiState.observe(viewLifecycleOwner) { state -> render(state) }
+        viewModel.isSearching.observe(viewLifecycleOwner) { searching ->
+            binding.scrollCategories.isVisible = !searching // categories don't apply to a search
+        }
     }
 
     /** One chip per category, created from the template item_category_chip.xml. */
@@ -71,17 +114,19 @@ class MealListFragment : Fragment() {
         }
     }
 
-    /** Shows exactly one of: progress, grid or error. */
+    /** Shows exactly one of: progress, grid or message (the retry button only for errors). */
     private fun render(state: UiState<List<MealSummary>>) {
         binding.progressBar.isVisible = state is UiState.Loading
         binding.recyclerMeals.isVisible = state is UiState.Success
-        binding.layoutError.isVisible = state is UiState.Error
+        binding.layoutMessage.isVisible = state is UiState.Empty || state is UiState.Error
+        binding.buttonRetry.isVisible = state is UiState.Error // retrying "no results" changes nothing
 
         when (state) {
             is UiState.Success -> adapter.submitList(state.data) {
-                binding.recyclerMeals.scrollToPosition(0) // a new category starts from the top
+                binding.recyclerMeals.scrollToPosition(0) // a new list starts from the top
             }
-            is UiState.Error -> binding.textError.setText(state.messageRes)
+            is UiState.Empty -> binding.textMessage.setText(state.messageRes)
+            is UiState.Error -> binding.textMessage.setText(state.messageRes)
             UiState.Loading -> Unit
         }
     }
