@@ -28,7 +28,7 @@ class MealListFragment : Fragment() {
     private var _binding: FragmentMealListBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: MealListViewModel by viewModels { ViewModelFactory() }
+    private val viewModel: MealListViewModel by viewModels { ViewModelFactory(requireContext()) }
     private val adapter = MealAdapter { meal -> openDetail(meal) }
 
     override fun onCreateView(

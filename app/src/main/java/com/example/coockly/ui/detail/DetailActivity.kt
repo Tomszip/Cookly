@@ -20,7 +20,7 @@ import com.example.coockly.util.ViewModelFactory
  */
 class DetailActivity : AppCompatActivity() {
 
-    private val viewModel: DetailViewModel by viewModels { ViewModelFactory() }
+    private val viewModel: DetailViewModel by viewModels { ViewModelFactory(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

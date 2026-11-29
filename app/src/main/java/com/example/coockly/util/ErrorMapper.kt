@@ -1,5 +1,6 @@
 package com.example.coockly.util
 
+import android.database.SQLException
 import androidx.annotation.StringRes
 import com.example.coockly.R
 import com.google.gson.JsonParseException
@@ -18,5 +19,6 @@ fun Throwable.toErrorMessage(): Int = when (this) {
     is IOException -> R.string.error_no_connection          // no internet / DNS failure
     is JsonParseException -> R.string.error_bad_data        // JSON with an unexpected format
     is NoSuchElementException -> R.string.error_not_found   // the meal id doesn't exist
+    is SQLException -> R.string.error_database              // local database (notebook) failure
     else -> R.string.error_unknown
 }

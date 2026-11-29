@@ -22,8 +22,20 @@
     <string name="detail_ingredients">Ingredientes (%1$d)</string>
     <string name="detail_steps">Preparación</string>
     <string name="detail_watch_video">Ver video en YouTube</string>
+    <string name="detail_save">Guardar en mi libreta</string>
+    <string name="detail_remove">Quitar de mi libreta</string>
+
+    <!-- Notebook -->
+    <string name="tab_recipes">Recetas</string>
+    <string name="tab_notebook">Mi libreta</string>
+    <string name="notebook_title">Mi libreta de cocina</string>
+    <string name="notebook_empty">Todavía no guardaste recetas.\nAbrí una receta y tocá \"Guardar en mi libreta\".</string>
+    <string name="notebook_saved">Receta guardada en tu libreta</string>
+    <string name="notebook_removed">Receta quitada de tu libreta</string>
+    <string name="notebook_offline_copy">Sin conexión: mostrando tu copia guardada</string>
 
     <!-- Errors -->
+    <string name="error_database">No se pudo acceder a tu libreta.</string>
     <string name="error_no_app">No hay ninguna app para abrir el video.</string>
     <string name="error_http">El servidor respondió con un error. Probá de nuevo más tarde.</string>
     <string name="error_timeout">El servidor tardó demasiado en responder.</string>

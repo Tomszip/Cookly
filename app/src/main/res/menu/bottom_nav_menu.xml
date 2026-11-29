@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two tabs of the bottom navigation -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navRecipes"
+        android:icon="@drawable/ic_restaurant"
+        android:title="@string/tab_recipes" />
+    <item
+        android:id="@+id/navNotebook"
+        android:icon="@drawable/ic_bookmark"
+        android:title="@string/tab_notebook" />
+</menu>

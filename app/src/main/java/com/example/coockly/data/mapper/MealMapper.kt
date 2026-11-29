@@ -45,6 +45,9 @@ fun MealDto.toMeal(): Meal? {
     )
 }
 
+/** A complete (saved) meal shown in a grid: same small "/preview" image as the API lists. */
+fun Meal.toSummary() = MealSummary(id, name, thumbnailUrl?.let { it + PREVIEW_SUFFIX })
+
 fun CategoryDto.toCategory(): Category? {
     val name = name ?: return null
     return Category(name, thumbnailUrl, description)

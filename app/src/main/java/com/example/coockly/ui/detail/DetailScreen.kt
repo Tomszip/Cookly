@@ -1,5 +1,6 @@
 package com.example.coockly.ui.detail
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,23 +10,31 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -46,10 +55,33 @@ fun DetailScreen(
     onBack: () -> Unit,
     onOpenVideo: (String) -> Unit
 ) {
-    // Every time the LiveData changes, Compose redraws (recomposes) what depends on "state"
+    // Every time a LiveData changes, Compose redraws (recomposes) what depends on it
     val state by viewModel.uiState.observeAsState(UiState.Loading)
-    DetailContent(state, onBack, onRetry = viewModel::retry, onOpenVideo)
+    val isSaved by viewModel.isSaved.observeAsState(false)
+    val message by viewModel.message.observeAsState()
+
+    DetailContent(
+        state = state,
+        isSaved = isSaved,
+        message = message,
+        actions = DetailActions(
+            onBack = onBack,
+            onRetry = viewModel::retry,
+            onToggleSaved = viewModel::onToggleSaved,
+            onOpenVideo = onOpenVideo,
+            onMessageShown = viewModel::onMessageShown
+        )
+    )
 }
+
+/** Everything the user can do on this screen, grouped so DetailContent doesn't take 6 lambdas. */
+data class DetailActions(
+    val onBack: () -> Unit,
+    val onRetry: () -> Unit,
+    val onToggleSaved: () -> Unit,
+    val onOpenVideo: (String) -> Unit,
+    val onMessageShown: () -> Unit
+)
 
 /**
  * Stateless version: it only receives data and callbacks (state hoisting).
@@ -59,16 +91,27 @@ fun DetailScreen(
 @Composable
 fun DetailContent(
     state: UiState<Meal>,
-    onBack: () -> Unit,
-    onRetry: () -> Unit,
-    onOpenVideo: (String) -> Unit
+    isSaved: Boolean,
+    @StringRes message: Int?,
+    actions: DetailActions
 ) {
+    val snackbarHostState = remember { SnackbarHostState() } // survives recompositions
+    val context = LocalContext.current
+
+    // Runs when "message" changes: shows the Snackbar, then tells the ViewModel it was shown
+    LaunchedEffect(message) {
+        if (message != null) {
+            snackbarHostState.showSnackbar(context.getString(message))
+            actions.onMessageShown()
+        }
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.detail_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = actions.onBack) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back),
                             contentDescription = stringResource(R.string.back)
@@ -76,14 +119,15 @@ fun DetailContent(
                     }
                 }
             )
-        }
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding -> // space taken by the top bar and the system bars
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when (state) {
                 UiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                is UiState.Success -> MealDetail(state.data, onOpenVideo)
+                is UiState.Success -> MealDetail(state.data, isSaved, actions)
                 is UiState.Empty -> MessageWithRetry(state.messageRes, onRetry = null)
-                is UiState.Error -> MessageWithRetry(state.messageRes, onRetry)
+                is UiState.Error -> MessageWithRetry(state.messageRes, actions.onRetry)
             }
         }
     }
@@ -94,13 +138,13 @@ fun DetailContent(
  * like a RecyclerView but without Adapter or ViewHolder.
  */
 @Composable
-private fun MealDetail(meal: Meal, onOpenVideo: (String) -> Unit) {
+private fun MealDetail(meal: Meal, isSaved: Boolean, actions: DetailActions) {
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
             // API photos are square: aspectRatio keeps them without distortion
             MealImage(meal.thumbnailUrl, Modifier.fillMaxWidth().aspectRatio(1f))
         }
-        item { MealHeader(meal, onOpenVideo) }
+        item { MealHeader(meal, isSaved, actions) }
 
         item { SectionTitle(stringResource(R.string.detail_ingredients, meal.ingredients.size)) }
         items(meal.ingredients) { ingredient -> IngredientRow(ingredient) }
@@ -110,9 +154,9 @@ private fun MealDetail(meal: Meal, onOpenVideo: (String) -> Unit) {
     }
 }
 
-/** Name, category / area labels and the video button (only if the recipe has one). */
+/** Name, category / area labels, save button and video button (only if the recipe has one). */
 @Composable
-private fun MealHeader(meal: Meal, onOpenVideo: (String) -> Unit) {
+private fun MealHeader(meal: Meal, isSaved: Boolean, actions: DetailActions) {
     Column(
         modifier = Modifier.padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -124,11 +168,29 @@ private fun MealHeader(meal: Meal, onOpenVideo: (String) -> Unit) {
             meal.area?.let { InfoLabel(stringResource(R.string.detail_area, it)) }
         }
 
+        SaveButton(isSaved, actions.onToggleSaved)
+
         meal.youtubeUrl?.let { url ->
-            OutlinedButton(onClick = { onOpenVideo(url) }) {
+            OutlinedButton(onClick = { actions.onOpenVideo(url) }) {
                 Text(stringResource(R.string.detail_watch_video))
             }
         }
+    }
+}
+
+/** Filled bookmark + "Quitar" when saved, empty bookmark + "Guardar" when not. */
+@Composable
+private fun SaveButton(isSaved: Boolean, onClick: () -> Unit) {
+    FilledTonalButton(onClick = onClick) {
+        Icon(
+            painter = painterResource(if (isSaved) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
+            contentDescription = null, // the text next to it already says it
+            modifier = Modifier.size(ButtonDefaults.IconSize)
+        )
+        Text(
+            text = stringResource(if (isSaved) R.string.detail_remove else R.string.detail_save),
+            modifier = Modifier.padding(start = ButtonDefaults.IconSpacing)
+        )
     }
 }
 
@@ -148,6 +210,11 @@ private fun DetailContentPreview() {
         youtubeUrl = "https://www.youtube.com/watch?v=4aZr5hZXP_s"
     )
     CooklyTheme {
-        DetailContent(UiState.Success(sample), onBack = {}, onRetry = {}, onOpenVideo = {})
+        DetailContent(
+            state = UiState.Success(sample),
+            isSaved = false,
+            message = null,
+            actions = DetailActions({}, {}, {}, {}, {})
+        )
     }
 }
