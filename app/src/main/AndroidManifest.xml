@@ -5,7 +5,9 @@
     <!-- Required by Retrofit (API calls) and Picasso (image downloads) -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- android:name: CooklyApp runs first and applies the saved light / dark theme -->
     <application
+        android:name=".CooklyApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

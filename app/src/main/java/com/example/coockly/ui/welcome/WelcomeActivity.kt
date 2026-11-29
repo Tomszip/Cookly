@@ -2,9 +2,7 @@ package com.example.coockly.ui.welcome
 
 import android.app.ActivityOptions
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -25,11 +23,8 @@ class WelcomeActivity : AppCompatActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
 
-        // The welcome background is always light: dark status / navigation bar icons in both modes
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        )
+        // Status / navigation bar icons follow the theme: dark icons in light mode, light in dark mode
+        enableEdgeToEdge()
 
         setContent {
             CooklyTheme {

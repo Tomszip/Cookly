@@ -28,9 +28,11 @@
     <color name="brand_surface_container_high">#FFE3E9E9</color>
     <color name="brand_surface_container_highest">#FFDEE3E4</color>
 
-    <!-- Fixed colors (no dark version): the app icon and the opening screens keep the same look
-         in light and dark mode, because the logo's dark outline needs a light background -->
+    <!-- App icon background: fixed (no dark version), the launcher decides how to show it -->
     <color name="ic_launcher_background">#FFC8EAF0</color>
+
+    <!-- Opening screens (system splash + welcome). values-night/colors.xml has the dark version,
+         used together with the light-outline logo of drawable-night-nodpi -->
     <color name="splash_background">#FFF5F8F7</color>
     <color name="splash_title">#FF0E5E6F</color>
     <color name="splash_subtitle">#FF3F484A</color>

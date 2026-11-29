@@ -22,4 +22,11 @@
     <color name="brand_surface_container">#FF1B2122</color>
     <color name="brand_surface_container_high">#FF252B2C</color>
     <color name="brand_surface_container_highest">#FF303637</color>
+
+    <!-- Opening screens in dark mode (the logo comes from drawable-night-nodpi, with a light outline) -->
+    <color name="splash_background">#FF0F1415</color>
+    <color name="splash_title">#FF86D1E2</color>
+    <color name="splash_subtitle">#FFBFC8CA</color>
+    <color name="splash_shape_aqua">#FF004E5C</color>
+    <color name="splash_shape_lime">#FF3A4A00</color>
 </resources>

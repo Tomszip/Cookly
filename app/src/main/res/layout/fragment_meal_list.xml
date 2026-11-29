@@ -30,31 +30,50 @@
             app:queryHint="@string/search_hint_name" />
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Search by name or by ingredient: exactly one button is always checked -->
-    <com.google.android.material.button.MaterialButtonToggleGroup
-        android:id="@+id/toggleSearchType"
-        android:layout_width="wrap_content"
+    <!-- Row: search type on the left, theme button on the right -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="8dp"
-        app:checkedButton="@id/buttonByName"
-        app:selectionRequired="true"
-        app:singleSelection="true">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/buttonByName"
-            style="?attr/materialButtonOutlinedStyle"
+        <!-- Search by name or by ingredient: exactly one button is always checked -->
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleSearchType"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:checkedButton="@id/buttonByName"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <Button
+                android:id="@+id/buttonByName"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/search_by_name" />
+
+            <Button
+                android:id="@+id/buttonByIngredient"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/search_by_ingredient" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- Moon in light mode, sun in dark mode (icon and description set by the Fragment).
+             MaterialButton (not Button) so ViewBinding exposes setIconResource() -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonTheme"
+            style="@style/Widget.Material3.Button.IconButton.Outlined"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/search_by_name" />
-
-        <Button
-            android:id="@+id/buttonByIngredient"
-            style="?attr/materialButtonOutlinedStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/search_by_ingredient" />
-    </com.google.android.material.button.MaterialButtonToggleGroup>
+            android:contentDescription="@string/theme_to_dark"
+            app:icon="@drawable/ic_moon" />
+    </LinearLayout>
 
     <!-- Lets the chips scroll sideways: there are 14 categories. Hidden while searching -->
     <HorizontalScrollView

@@ -1,9 +1,9 @@
-# 🍳 Cookly — Explorador de recetas
+# Cookly — Explorador de recetas
 
 **Cookly** es una aplicación Android para explorar platos por categoría, buscar recetas por nombre o por ingrediente, ver cómo prepararlas paso a paso y guardarlas en una **libreta de cocina personal** que funciona sin internet.
 Consume la API pública de **[TheMealDB](https://www.themealdb.com/api.php)** y está desarrollada en **Kotlin** con arquitectura **MVVM**.
 
-> 🎥 **Video demostrativo:** [Ver acá](ENLACE_AL_VIDEO)
+> **Video demostrativo:** [Ver acá](ENLACE_AL_VIDEO)
 
 ---
 

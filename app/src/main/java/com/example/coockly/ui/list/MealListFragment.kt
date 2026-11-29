@@ -15,6 +15,8 @@ import com.example.coockly.databinding.FragmentMealListBinding
 import com.example.coockly.ui.detail.DetailActivity
 import com.example.coockly.util.UiState
 import com.example.coockly.util.ViewModelFactory
+import com.example.coockly.util.applyTheme
+import com.example.coockly.util.isDarkThemeActive
 import com.google.android.material.chip.Chip
 
 /**
@@ -43,6 +45,7 @@ class MealListFragment : Fragment() {
         binding.recyclerMeals.adapter = adapter
         binding.buttonRetry.setOnClickListener { viewModel.retry() }
         setupSearchTypeToggle()
+        setupThemeButton()
         setupSearchView()
         setupCategoryChips()
         observeViewModel()
@@ -60,6 +63,21 @@ class MealListFragment : Fragment() {
             val type = if (checkedId == R.id.buttonByIngredient) SearchType.INGREDIENT else SearchType.NAME
             updateSearchHint(type)
             viewModel.onSearchTypeChanged(type)
+        }
+    }
+
+    /**
+     * Moon in light mode, sun in dark mode: the icon shows what you switch TO.
+     * One tap: the ViewModel saves the opposite theme and the View applies it.
+     * AppCompat recreates the screen, so this runs again and shows the other icon.
+     */
+    private fun setupThemeButton() {
+        val isDark = requireContext().isDarkThemeActive()
+        binding.buttonTheme.setIconResource(if (isDark) R.drawable.ic_sun else R.drawable.ic_moon)
+        binding.buttonTheme.contentDescription =
+            getString(if (isDark) R.string.theme_to_light else R.string.theme_to_dark)
+        binding.buttonTheme.setOnClickListener {
+            applyTheme(requireContext(), viewModel.toggleTheme(isDarkNow = isDark))
         }
     }
 

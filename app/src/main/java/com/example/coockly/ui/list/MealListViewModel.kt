@@ -6,6 +6,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.coockly.R
+import com.example.coockly.data.local.PreferencesManager
 import com.example.coockly.data.model.Category
 import com.example.coockly.data.model.MealSummary
 import com.example.coockly.data.repository.MealRepository
@@ -21,7 +22,8 @@ import kotlinx.coroutines.launch
  * It survives rotation, so the data isn't downloaded again when the screen turns.
  */
 class MealListViewModel(
-    private val repository: MealRepository
+    private val repository: MealRepository,
+    private val preferences: PreferencesManager
 ) : ViewModel() {
 
     // Mutable only inside the ViewModel; the View gets a read-only LiveData
@@ -75,6 +77,17 @@ class MealListViewModel(
         if (type == searchType) return
         searchType = type
         if (currentQuery.isNotBlank()) search()
+    }
+
+    /**
+     * Moon / sun button: switches to the opposite of what is on screen and saves the choice.
+     * @param isDarkNow what the screen shows now (the user's choice or the phone's setting).
+     * @return the new value, for the View to apply.
+     */
+    fun toggleTheme(isDarkNow: Boolean): Boolean {
+        val newDarkMode = !isDarkNow
+        preferences.darkMode = newDarkMode
+        return newDarkMode
     }
 
     /** Repeats whatever failed: the search, the category or the whole first load. */
