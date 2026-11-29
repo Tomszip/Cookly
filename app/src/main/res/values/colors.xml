@@ -1,10 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand palette (light). values-night/colors.xml redefines the same names for dark mode -->
-    <color name="brand_primary">#FFB3471A</color>
+    <!-- "Ocean and lime" palette (light). values-night/colors.xml redefines the same names for dark mode.
+         Read by themes.xml (XML screens) and by CooklyTheme (Compose), so the app has one palette. -->
+
+    <!-- Main color: deep ocean blue (buttons, selected tab, links) -->
+    <color name="brand_primary">#FF0E5E6F</color>
     <color name="brand_on_primary">#FFFFFFFF</color>
-    <color name="brand_primary_container">#FFFFDBCC</color>
-    <color name="brand_on_primary_container">#FF3A0B00</color>
-    <color name="brand_secondary_container">#FFFBE3D7</color>
-    <color name="brand_on_secondary_container">#FF3A1A0C</color>
+    <color name="brand_primary_container">#FFC8EAF0</color>
+    <color name="brand_on_primary_container">#FF00303A</color>
+
+    <!-- Accent: lime (selected chip, selected toggle button, save button) -->
+    <color name="brand_secondary_container">#FFE6F4B0</color>
+    <color name="brand_on_secondary_container">#FF3A4A00</color>
+
+    <!-- Neutrals with a slight ocean tint (replace Material's default purple-ish greys) -->
+    <color name="brand_background">#FFF5F8F7</color>
+    <color name="brand_on_background">#FF171D1E</color>
+    <color name="brand_surface_variant">#FFDBE4E6</color>
+    <color name="brand_on_surface_variant">#FF3F484A</color>
+    <color name="brand_outline">#FF6F797A</color>
+    <color name="brand_outline_variant">#FFBFC8CA</color>
+
+    <!-- Surface containers: cards, bottom navigation, top bar (lowest = lightest) -->
+    <color name="brand_surface_container_lowest">#FFFFFFFF</color>
+    <color name="brand_surface_container_low">#FFEFF4F4</color>
+    <color name="brand_surface_container">#FFE9EFEF</color>
+    <color name="brand_surface_container_high">#FFE3E9E9</color>
+    <color name="brand_surface_container_highest">#FFDEE3E4</color>
 </resources>

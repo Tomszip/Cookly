@@ -1,13 +1,31 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. DayNight: follows the light / dark mode of the phone -->
+    <!-- Base application theme. DayNight: follows the light / dark mode of the phone.
+         Every color comes from colors.xml, which has a light and a dark (values-night) version. -->
     <style name="Base.Theme.Coockly" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Main color -->
         <item name="colorPrimary">@color/brand_primary</item>
         <item name="colorOnPrimary">@color/brand_on_primary</item>
         <item name="colorPrimaryContainer">@color/brand_primary_container</item>
         <item name="colorOnPrimaryContainer">@color/brand_on_primary_container</item>
-        <!-- Background of the selected filter chip -->
+
+        <!-- Accent: selected chip and selected toggle button -->
         <item name="colorSecondaryContainer">@color/brand_secondary_container</item>
         <item name="colorOnSecondaryContainer">@color/brand_on_secondary_container</item>
+
+        <!-- Background and surfaces (without these, Material uses its default purple-ish greys) -->
+        <item name="android:colorBackground">@color/brand_background</item>
+        <item name="colorOnBackground">@color/brand_on_background</item>
+        <item name="colorSurface">@color/brand_background</item>
+        <item name="colorOnSurface">@color/brand_on_background</item>
+        <item name="colorSurfaceVariant">@color/brand_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/brand_on_surface_variant</item>
+        <item name="colorOutline">@color/brand_outline</item>
+        <item name="colorOutlineVariant">@color/brand_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/brand_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/brand_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/brand_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/brand_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/brand_surface_container_highest</item>
     </style>
 
     <style name="Theme.Coockly" parent="Base.Theme.Coockly" />

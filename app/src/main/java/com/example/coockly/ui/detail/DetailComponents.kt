@@ -77,7 +77,7 @@ fun MealImage(url: String?, modifier: Modifier = Modifier) {
 @Composable
 fun InfoLabel(text: String) {
     Surface(
-        color = MaterialTheme.colorScheme.secondaryContainer,
+        color = MaterialTheme.colorScheme.primaryContainer, // text color follows: onPrimaryContainer
         shape = RoundedCornerShape(8.dp)
     ) {
         Text(

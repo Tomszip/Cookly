@@ -22,27 +22,35 @@ fun CooklyTheme(content: @Composable () -> Unit) {
     )
 }
 
+/**
+ * Starts from Material's base light / dark scheme and replaces our brand colors.
+ * copy() keeps every color we don't set (error, inverse surface...) from the base.
+ */
 @Composable
 private fun brandColorScheme(isDark: Boolean): ColorScheme {
-    val primary = colorResource(R.color.brand_primary)
-    val onPrimary = colorResource(R.color.brand_on_primary)
-    val primaryContainer = colorResource(R.color.brand_primary_container)
-    val onPrimaryContainer = colorResource(R.color.brand_on_primary_container)
-    val secondaryContainer = colorResource(R.color.brand_secondary_container)
-    val onSecondaryContainer = colorResource(R.color.brand_on_secondary_container)
+    val base = if (isDark) darkColorScheme() else lightColorScheme()
+    val background = colorResource(R.color.brand_background)
+    val onBackground = colorResource(R.color.brand_on_background)
 
-    // The base schemes give the rest of the colors (background, surface, text...)
-    return if (isDark) {
-        darkColorScheme(
-            primary = primary, onPrimary = onPrimary,
-            primaryContainer = primaryContainer, onPrimaryContainer = onPrimaryContainer,
-            secondaryContainer = secondaryContainer, onSecondaryContainer = onSecondaryContainer
-        )
-    } else {
-        lightColorScheme(
-            primary = primary, onPrimary = onPrimary,
-            primaryContainer = primaryContainer, onPrimaryContainer = onPrimaryContainer,
-            secondaryContainer = secondaryContainer, onSecondaryContainer = onSecondaryContainer
-        )
-    }
+    return base.copy(
+        primary = colorResource(R.color.brand_primary),
+        onPrimary = colorResource(R.color.brand_on_primary),
+        primaryContainer = colorResource(R.color.brand_primary_container),
+        onPrimaryContainer = colorResource(R.color.brand_on_primary_container),
+        secondaryContainer = colorResource(R.color.brand_secondary_container),
+        onSecondaryContainer = colorResource(R.color.brand_on_secondary_container),
+        background = background,
+        onBackground = onBackground,
+        surface = background,
+        onSurface = onBackground,
+        surfaceVariant = colorResource(R.color.brand_surface_variant),
+        onSurfaceVariant = colorResource(R.color.brand_on_surface_variant),
+        outline = colorResource(R.color.brand_outline),
+        outlineVariant = colorResource(R.color.brand_outline_variant),
+        surfaceContainerLowest = colorResource(R.color.brand_surface_container_lowest),
+        surfaceContainerLow = colorResource(R.color.brand_surface_container_low),
+        surfaceContainer = colorResource(R.color.brand_surface_container),
+        surfaceContainerHigh = colorResource(R.color.brand_surface_container_high),
+        surfaceContainerHighest = colorResource(R.color.brand_surface_container_highest)
+    )
 }

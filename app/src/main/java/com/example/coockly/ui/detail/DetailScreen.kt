@@ -16,7 +16,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -186,10 +186,13 @@ private fun MealHeader(meal: Meal, isSaved: Boolean, actions: DetailActions) {
     }
 }
 
-/** Filled bookmark + "Quitar" when saved, empty bookmark + "Guardar" when not. */
+/**
+ * Filled bookmark + "Quitar" when saved, empty bookmark + "Guardar" when not.
+ * Solid primary color: it's the main action of the screen.
+ */
 @Composable
 private fun SaveButton(isSaved: Boolean, onClick: () -> Unit) {
-    FilledTonalButton(onClick = onClick) {
+    Button(onClick = onClick) {
         Icon(
             painter = painterResource(if (isSaved) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
             contentDescription = null, // the text next to it already says it

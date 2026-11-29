@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand palette (dark): same names as values/colors.xml, Android picks this file in dark mode -->
-    <color name="brand_primary">#FFFFB596</color>
-    <color name="brand_on_primary">#FF5A1C00</color>
-    <color name="brand_primary_container">#FF7D2D0A</color>
-    <color name="brand_on_primary_container">#FFFFDBCC</color>
-    <color name="brand_secondary_container">#FF5B3F33</color>
-    <color name="brand_on_secondary_container">#FFFBE3D7</color>
+    <!-- "Ocean and lime" palette (dark): same names as values/colors.xml, Android picks this file in dark mode -->
+
+    <color name="brand_primary">#FF86D1E2</color>
+    <color name="brand_on_primary">#FF00363F</color>
+    <color name="brand_primary_container">#FF004E5C</color>
+    <color name="brand_on_primary_container">#FFC8EAF0</color>
+
+    <color name="brand_secondary_container">#FF4A5A10</color>
+    <color name="brand_on_secondary_container">#FFE6F4B0</color>
+
+    <color name="brand_background">#FF0F1415</color>
+    <color name="brand_on_background">#FFDEE3E4</color>
+    <color name="brand_surface_variant">#FF3F484A</color>
+    <color name="brand_on_surface_variant">#FFBFC8CA</color>
+    <color name="brand_outline">#FF899294</color>
+    <color name="brand_outline_variant">#FF3F484A</color>
+
+    <color name="brand_surface_container_lowest">#FF0A0F10</color>
+    <color name="brand_surface_container_low">#FF171D1E</color>
+    <color name="brand_surface_container">#FF1B2122</color>
+    <color name="brand_surface_container_high">#FF252B2C</color>
+    <color name="brand_surface_container_highest">#FF303637</color>
 </resources>
