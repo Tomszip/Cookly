@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -34,7 +33,8 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -96,12 +96,12 @@ fun DetailContent(
     actions: DetailActions
 ) {
     val snackbarHostState = remember { SnackbarHostState() } // survives recompositions
-    val context = LocalContext.current
+    val messageText = message?.let { stringResource(it) }
 
-    // Runs when "message" changes: shows the Snackbar, then tells the ViewModel it was shown
-    LaunchedEffect(message) {
-        if (message != null) {
-            snackbarHostState.showSnackbar(context.getString(message))
+    // Runs when the message changes: shows the Snackbar, then tells the ViewModel it was shown
+    LaunchedEffect(messageText) {
+        if (messageText != null) {
+            snackbarHostState.showSnackbar(messageText)
             actions.onMessageShown()
         }
     }
@@ -139,10 +139,18 @@ fun DetailContent(
  */
 @Composable
 private fun MealDetail(meal: Meal, isSaved: Boolean, actions: DetailActions) {
+    // API photos are square. In portrait the square fills the width; in landscape a full-width
+    // square would be taller than the screen, so it's limited to 60% of the height and centered
+    val windowSize = LocalWindowInfo.current.containerSize // in pixels
+    val imageSize = with(LocalDensity.current) { // pixels -> dp
+        minOf(windowSize.width, windowSize.height * 6 / 10).toDp()
+    }
+
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
-            // API photos are square: aspectRatio keeps them without distortion
-            MealImage(meal.thumbnailUrl, Modifier.fillMaxWidth().aspectRatio(1f))
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                MealImage(meal.thumbnailUrl, Modifier.size(imageSize))
+            }
         }
         item { MealHeader(meal, isSaved, actions) }
 

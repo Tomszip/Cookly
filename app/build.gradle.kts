@@ -34,6 +34,10 @@ android {
         viewBinding = true // XML screens (fragments, RecyclerView rows)
         compose = true     // detail screen
     }
+    lint {
+        // False positive: Picasso can load images into notifications, but this app never posts any
+        disable += "NotificationPermission"
+    }
 }
 
 dependencies {
