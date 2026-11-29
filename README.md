@@ -10,16 +10,18 @@ Consume la API pública de **[TheMealDB](https://www.themealdb.com/api.php)** y 
 ## Capturas
 
 <p align="center">
+  <img src="docs/screenshots/welcome.png" width="200" alt="Pantalla de bienvenida" />
+  &nbsp;
   <img src="docs/screenshots/list.png" width="200" alt="Listado por categoría" />
   &nbsp;
+  <img src="docs/screenshots/search.png" width="200" alt="Búsqueda por nombre" />
+</p>
+<p align="center">
   <img src="docs/screenshots/detail.png" width="200" alt="Detalle en Jetpack Compose" />
   &nbsp;
   <img src="docs/screenshots/notebook.png" width="200" alt="Mi libreta de cocina" />
   &nbsp;
   <img src="docs/screenshots/offline.png" width="200" alt="Detalle sin conexión" />
-</p>
-<p align="center">
-  <img src="docs/screenshots/search.png" width="200" alt="Búsqueda por ingrediente" />
 </p>
 
 ---
