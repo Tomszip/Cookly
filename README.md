@@ -24,6 +24,23 @@ Consume la API pública de **[TheMealDB](https://www.themealdb.com/api.php)** y 
   <img src="docs/screenshots/offline.png" width="200" alt="Detalle sin conexión" />
 </p>
 
+### Modo oscuro
+
+<p align="center">
+  <img src="docs/screenshots/dark/welcome.png" width="200" alt="Pantalla de bienvenida en modo oscuro" />
+  &nbsp;
+  <img src="docs/screenshots/dark/list.png" width="200" alt="Listado por categoría en modo oscuro" />
+  &nbsp;
+  <img src="docs/screenshots/dark/search.png" width="200" alt="Búsqueda por nombre en modo oscuro" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/dark/detail.png" width="200" alt="Detalle en modo oscuro" />
+  &nbsp;
+  <img src="docs/screenshots/dark/notebook.png" width="200" alt="Mi libreta en modo oscuro" />
+  &nbsp;
+  <img src="docs/screenshots/dark/offline.png" width="200" alt="Detalle sin conexión en modo oscuro" />
+</p>
+
 ---
 
 ## Funcionalidades
@@ -36,7 +53,7 @@ Consume la API pública de **[TheMealDB](https://www.themealdb.com/api.php)** y 
 - **Manejo de errores:** sin conexión, tiempo de espera agotado, errores HTTP, JSON inválido, receta inexistente, errores de base de datos y apps externas inexistentes. Las búsquedas sin resultados se distinguen de los errores (sin botón "Reintentar").
 - **Soporta la rotación** sin perder datos ni repetir peticiones (grilla de 2 columnas en vertical y 4 en horizontal).
 - **Identidad propia:** logo e ícono adaptativo, pantalla de apertura (splash del sistema + bienvenida animada en Compose), paleta "océano y lima" y tipografías **Fraunces** (títulos) y **DM Sans** (texto), compartidas entre las pantallas XML y Compose.
-- **Modo claro / oscuro** automático.
+- **Modo claro / oscuro:** sigue el tema del teléfono o se elige con el botón luna / sol junto al buscador. La elección se guarda (SharedPreferences) y la apertura de la app también sale en el tema elegido.
 
 ---
 
